@@ -1,6 +1,7 @@
 import { useEffect } from "react";
+import { useQuery } from "@tanstack/react-query";
 import { Layout } from "@/components/layout/Layout";
-import { useSiteContent } from "@/hooks/useSiteContent";
+import { siteContentQuery } from "@/lib/public-data.queries";
 import type { ServicePage } from "@/data/servicePages";
 import { cardLinks } from "@/data/servicePages/cardLinks";
 import { hasClass, renderElement, renderNode, type Ctx, type ElementNode, type Override } from "./renderNode";
@@ -26,7 +27,8 @@ function useScrollSpy() {
 }
 
 export function ServiceLanding({ page }: { page: ServicePage }) {
-  const { get } = useSiteContent();
+  const { data: content = {} } = useQuery(siteContentQuery);
+  const get = (key: string) => content[key] ?? "";
   useScrollSpy();
   const title = page.meta.find((m) => m.title)?.title ?? page.slug;
 

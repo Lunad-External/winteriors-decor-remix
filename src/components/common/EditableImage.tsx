@@ -1,8 +1,10 @@
 import { useState, type MouseEvent } from "react";
+import { useQuery } from "@tanstack/react-query";
 import { toast } from "sonner";
 import { useAuth } from "@/hooks/useAuth";
-import { useSiteContent, useInvalidateSiteContent } from "@/hooks/useSiteContent";
+import { useInvalidateSiteContent } from "@/hooks/useSiteContent";
 import { supabase } from "@/integrations/supabase/client";
+import { siteContentQuery } from "@/lib/public-data.queries";
 import { driveFileId, driveImageUrl } from "@/lib/drive-link";
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
@@ -35,7 +37,8 @@ async function saveContent(key: string, value: string, page: string, label: stri
  */
 export function EditableImage({ contentKey, src, alt, className, page, label }: EditableImageProps) {
   const { isAdmin } = useAuth();
-  const { get } = useSiteContent();
+  const { data: content = {} } = useQuery(siteContentQuery);
+  const get = (key: string) => content[key] ?? "";
   const invalidate = useInvalidateSiteContent();
   const altKey = `${contentKey}.alt`;
   const currentSrc = get(contentKey) || src;
