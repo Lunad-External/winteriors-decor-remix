@@ -130,9 +130,17 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
 
 function RootDocument({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
       <head>
         <HeadContent />
+        {/* Crawlers (Google's renderer runs rAF at ~10fps and never scrolls) can't finish the GSAP/framer-motion
+            reveals, so the screenshot shows hidden content. Flag them and force inline-hidden elements visible. */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `if(/Googlebot|Google-InspectionTool|AdsBot-Google|Storebot-Google|GoogleOther|bingbot|BingPreview|DuckDuckBot|YandexBot|Applebot|Chrome-Lighthouse/i.test(navigator.userAgent))document.documentElement.classList.add("crawler")`,
+          }}
+        />
+        <style>{`html.crawler [style*=opacity]{opacity:1!important;transform:none!important}`}</style>
         {/* framer-motion SSRs initial opacity:0 inline; without JS it never animates in */}
         <noscript>
           <style>{`[style*="opacity:0"]{opacity:1!important;transform:none!important}`}</style>
