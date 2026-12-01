@@ -1,8 +1,11 @@
 import { createFileRoute } from "@tanstack/react-router";
 import Blogs from "@/pages/Blogs";
 import { absoluteUrl } from "@/lib/seo";
+import { dbBlogsQuery } from "@/hooks/useDbBlogs";
 
 export const Route = createFileRoute("/blogs/")({
+  loader: ({ context }) =>
+    context.queryClient.ensureQueryData(dbBlogsQuery).catch(() => []),
   head: () => ({
     meta: [
       { title: "Interior Design & Fit-Out Blog | Winteriors Decor Dubai" },

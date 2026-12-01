@@ -2,10 +2,21 @@ import { createFileRoute } from "@tanstack/react-router";
 import BlogDetail from "@/pages/BlogDetail";
 import { blogs } from "@/data/blogs";
 import { absoluteUrl } from "@/lib/seo";
+import { dbBlogQuery } from "@/hooks/useDbBlogs";
 
 export const Route = createFileRoute("/blogs/$slug")({
-  head: ({ params }) => {
-    const blog = blogs.find((b) => b.slug === params.slug);
+  loader: ({ context, params }) =>
+    context.queryClient.ensureQueryData(dbBlogQuery(params.slug)).catch(() => null),
+  head: ({ params, loaderData }) => {
+    const staticBlog = blogs.find((b) => b.slug === params.slug);
+    const blog = loaderData
+      ? {
+          title: loaderData.title,
+          excerpt: loaderData.excerpt ?? staticBlog?.excerpt,
+          image: loaderData.slider_images?.[0] || loaderData.image_url || staticBlog?.image,
+          date: loaderData.published_date || staticBlog?.date,
+        }
+      : staticBlog;
     const title = blog?.title ??
       params.slug.replace(/-/g, " ").replace(/\b\w/g, (c) => c.toUpperCase());
     const description = blog?.excerpt ??
