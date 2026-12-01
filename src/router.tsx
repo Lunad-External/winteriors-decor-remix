@@ -1,5 +1,5 @@
 import { createRouter } from "@tanstack/react-router";
-import { QueryClient } from "@tanstack/react-query";
+import { QueryClient, dehydrate, hydrate } from "@tanstack/react-query";
 import { routeTree } from "./routeTree.gen";
 
 function DefaultErrorComponent({ error }: { error: Error }) {
@@ -36,6 +36,11 @@ export const getRouter = () => {
     defaultPreloadStaleTime: 0,
     defaultErrorComponent: DefaultErrorComponent,
     scrollRestoration: true,
+    // Ship the server's query cache to the browser; otherwise useSuspenseQuery refetches
+    // over XHR during hydration, and crawlers (Google) that fail those XHRs render a blank page.
+    dehydrate: () => ({ queryState: dehydrate(queryClient) }),
+    hydrate: (data: { queryState: ReturnType<typeof dehydrate> }) =>
+      hydrate(queryClient, data.queryState),
   });
 
 };
