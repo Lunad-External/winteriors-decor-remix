@@ -1,5 +1,6 @@
 import "./lib/error-capture";
 import { renderErrorPage } from "./lib/error-page";
+import { redirectFor } from "./lib/redirects";
 import { consumeLastCapturedError } from "./lib/error-capture";
 
 type ServerEntry = {
@@ -39,6 +40,9 @@ async function normalizeCatastrophicSsrResponse(response: Response): Promise<Res
 
 export default {
   async fetch(request: Request, env: unknown, ctx: unknown) {
+    const redirect = redirectFor(request);
+    if (redirect) return redirect;
+
     try {
       const handler = await getServerEntry();
       const response = await handler.fetch(request, env, ctx);

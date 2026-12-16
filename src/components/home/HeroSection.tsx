@@ -58,7 +58,7 @@ export const HeroSection = () => {
   const n = currentSlide + 1;
 
   return (
-    <section ref={heroRef} className="relative h-screen min-h-[600px] overflow-hidden">
+    <section ref={heroRef} className="relative h-screen min-h-[600px] max-h-[900px] overflow-hidden">
       {heroSlides.map((slide, index) => (
         <div key={index} className={`absolute inset-0 transition-opacity duration-1000 ${index === currentSlide ? "opacity-100" : "opacity-0"}`}>
           <img src={slide.image} alt={slide.title} className="w-full h-full object-cover crisp-image" loading={index === 0 ? "eager" : "lazy"} fetchpriority={index === 0 ? "high" : "auto"} />

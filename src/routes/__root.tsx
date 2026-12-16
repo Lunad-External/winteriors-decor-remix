@@ -1,3 +1,4 @@
+import { offices } from "@/data/contact";
 import "@/lib/ssr-polyfill";
 import { Suspense } from "react";
 import {
@@ -88,6 +89,13 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
           description: "Premium commercial interior design and fit-out company delivering turnkey workspace solutions across Dubai and Abu Dhabi for 17+ years.",
           telephone: "+971 2 6432711",
           areaServed: "AE",
+          location: offices.map((o) => ({
+            "@type": "LocalBusiness",
+            name: `Winteriors Decor LLC, ${o.city}`,
+            image: absoluteUrl("/favicon.png"),
+            telephone: o.tel,
+            address: { "@type": "PostalAddress", streetAddress: o.address, addressLocality: o.city, addressCountry: "AE" },
+          })),
           sameAs: [
             "https://facebook.com/winteriorsdecor",
             "https://instagram.com/winteriorsdecor",

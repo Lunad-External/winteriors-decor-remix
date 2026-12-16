@@ -1,8 +1,22 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, notFound, redirect } from "@tanstack/react-router";
+import { getSubcategoryBySlug } from "@/data/serviceHierarchy";
+import { cardLinks } from "@/data/servicePages/cardLinks";
 import ServiceSubcategory from "@/pages/ServiceSubcategory";
 import { absoluteUrl } from "@/lib/seo";
 
+// Service pages the site links to that the SEO team has not written yet.
+const PLANNED = new Set(Object.values(cardLinks).flatMap((links) => Object.values(links)));
+
 export const Route = createFileRoute("/services/$categorySlug/$subcategorySlug")({
+  loader: ({ params }) => {
+    const { categorySlug, subcategorySlug } = params;
+    if (getSubcategoryBySlug(categorySlug, subcategorySlug)) return;
+    // Temporary (302): the redirect stops by itself when the page is added to serviceHierarchy.
+    if (PLANNED.has(`/services/${categorySlug}/${subcategorySlug}`)) {
+      throw redirect({ to: "/services/$categorySlug", params: { categorySlug }, statusCode: 302 });
+    }
+    throw notFound();
+  },
   head: ({ params }) => {
     const url = absoluteUrl(`/services/${params.categorySlug}/${params.subcategorySlug}`);
     const title = params.subcategorySlug

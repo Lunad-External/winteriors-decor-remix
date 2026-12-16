@@ -1,4 +1,4 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, notFound } from "@tanstack/react-router";
 import ProjectDetail from "@/pages/ProjectDetail";
 import {
   storageProjectsQuery,
@@ -24,6 +24,8 @@ export const Route = createFileRoute("/projects/$id")({
     const project = (projects || []).find(
       (p) => p.id.toLowerCase() === params.id.toLowerCase(),
     );
+    // An empty list means the database failed: do not report real pages as missing.
+    if (!project && projects.length > 0) throw notFound();
     let coverImage: string | null = project?.coverImage ?? null;
     if (project?.folder) {
       const images = await context.queryClient
@@ -52,8 +54,9 @@ export const Route = createFileRoute("/projects/$id")({
       { property: "og:url", content: url },
     ];
     if (loaderData?.coverImage) {
-      meta.push({ property: "og:image", content: loaderData.coverImage });
-      meta.push({ name: "twitter:image", content: loaderData.coverImage });
+      const image = new URL(loaderData.coverImage, url).href;
+      meta.push({ property: "og:image", content: image });
+      meta.push({ name: "twitter:image", content: image });
     }
     return {
       meta,

@@ -1,6 +1,7 @@
 import { createRouter } from "@tanstack/react-router";
 import { QueryClient, dehydrate, hydrate } from "@tanstack/react-query";
 import { routeTree } from "./routeTree.gen";
+import NotFound from "@/pages/NotFound";
 
 function DefaultErrorComponent({ error }: { error: Error }) {
   console.error(error);
@@ -35,6 +36,7 @@ export const getRouter = () => {
     defaultPreload: "intent",
     defaultPreloadStaleTime: 0,
     defaultErrorComponent: DefaultErrorComponent,
+    defaultNotFoundComponent: NotFound,
     scrollRestoration: true,
     // Ship the server's query cache to the browser; otherwise useSuspenseQuery refetches
     // over XHR during hydration, and crawlers (Google) that fail those XHRs render a blank page.

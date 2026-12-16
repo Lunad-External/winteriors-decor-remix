@@ -163,7 +163,7 @@ const ServiceSubcategoryPage = () => {
       </Helmet>
 
       {/* ── HERO ── */}
-      <section className="relative min-h-[60vh] overflow-hidden">
+      <section className="relative min-h-[min(60vh,600px)] overflow-hidden">
         <div className="absolute inset-0 bg-foreground" />
         {/* Right image - positioned absolutely on lg+ */}
         <div className="absolute top-0 right-0 bottom-0 w-1/2 hidden lg:block">
@@ -178,7 +178,7 @@ const ServiceSubcategoryPage = () => {
         </div>
         <div className="absolute inset-0 bg-gradient-to-br from-primary/10 to-transparent pointer-events-none" />
 
-        <div className="container-custom relative z-10 flex flex-col justify-center min-h-[60vh] pt-28 pb-16 md:pb-20">
+        <div className="container-custom relative z-10 flex flex-col justify-center min-h-[min(60vh,600px)] pt-28 pb-16 md:pb-20">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
@@ -292,7 +292,7 @@ const ServiceSubcategoryPage = () => {
                 viewport={{ once: true }}
               >
                 <Link
-                  to={`/projects/${project.id}`}
+                  to="/projects"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="group block relative overflow-hidden aspect-[16/9]"

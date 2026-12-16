@@ -1,4 +1,5 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, notFound } from "@tanstack/react-router";
+import { getCategoryBySlug } from "@/data/serviceHierarchy";
 import ServiceCategory from "@/pages/ServiceCategory";
 import { ServiceLanding } from "@/components/services/ServiceLanding";
 import { loadServicePage, type ServicePage } from "@/data/servicePages";
@@ -14,6 +15,7 @@ export const Route = createFileRoute("/services/$categorySlug/")({
       loadServicePage(params.categorySlug),
       context.queryClient.ensureQueryData(siteContentQuery).catch(() => ({})),
     ]);
+    if (!page && !getCategoryBySlug(params.categorySlug)) throw notFound();
     return { page };
   },
   head: ({ params, loaderData }) => (loaderData?.page ? landingHead(loaderData.page) : categoryHead(params.categorySlug)),

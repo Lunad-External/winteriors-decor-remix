@@ -63,7 +63,7 @@ const BlogDetail = () => {
   if (loading && !staticBlog) {
     return (
       <Layout>
-        <section className="pt-28 pb-16 min-h-[60vh] container-custom" />
+        <section className="pt-28 pb-16 min-h-[min(60vh,600px)] container-custom" />
       </Layout>
     );
   }

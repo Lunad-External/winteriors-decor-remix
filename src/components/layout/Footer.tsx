@@ -161,7 +161,7 @@ export const Footer = forwardRef<HTMLElement>((_, ref) => {
 
       <div className="bg-white py-4">
         <div className="container-custom flex flex-col md:flex-row justify-between items-center gap-3">
-          <EditableText contentKey="footer_copyright" fallback="© 2025 All Rights Reserved. Winteriors Decor LLC | Interior Design Company Dubai Abu Dhabi" value={get("footer_copyright")} as="p" className="text-foreground/60 text-xs text-center md:text-left" page="footer" label="Copyright" />
+          <EditableText contentKey="footer_copyright" fallback={`© ${new Date().getFullYear()} All Rights Reserved. Winteriors Decor LLC | Interior Design Company Dubai Abu Dhabi`} value={get("footer_copyright")} as="p" className="text-foreground/60 text-xs text-center md:text-left" page="footer" label="Copyright" />
           <div className="flex items-center gap-4">
             <p className="text-foreground/60 text-xs">
               ISO 9001 | ISO 14001 | ISO 45001 Certified

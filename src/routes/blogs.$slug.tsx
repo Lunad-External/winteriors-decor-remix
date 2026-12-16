@@ -1,12 +1,18 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, notFound } from "@tanstack/react-router";
 import BlogDetail from "@/pages/BlogDetail";
-import { blogs } from "@/data/blogs";
-import { absoluteUrl } from "@/lib/seo";
+import { blogs, resolveBlogImageUrl } from "@/data/blogs";
+import { absoluteUrl, SITE_URL } from "@/lib/seo";
 import { dbBlogQuery } from "@/hooks/useDbBlogs";
 
 export const Route = createFileRoute("/blogs/$slug")({
-  loader: ({ context, params }) =>
-    context.queryClient.ensureQueryData(dbBlogQuery(params.slug)).catch(() => null),
+  loader: async ({ context, params }) => {
+    // undefined = database failed, null = no such blog. Only the second is a 404.
+    const blog = await context.queryClient
+      .ensureQueryData(dbBlogQuery(params.slug))
+      .catch(() => undefined);
+    if (blog === null && !blogs.some((b) => b.slug === params.slug)) throw notFound();
+    return blog ?? null;
+  },
   head: ({ params, loaderData }) => {
     const staticBlog = blogs.find((b) => b.slug === params.slug);
     const blog = loaderData
@@ -22,7 +28,9 @@ export const Route = createFileRoute("/blogs/$slug")({
     const description = blog?.excerpt ??
       `${title} — insights on interior design and fit-out from Winteriors Decor LLC.`;
     const url = absoluteUrl(`/blogs/${params.slug}`);
-    const image = blog?.image ? absoluteUrl(blog.image) : undefined;
+    const src = resolveBlogImageUrl(blog?.image);
+    // Inline data: images cannot be a share image.
+    const image = src && !src.startsWith("data:") ? new URL(src, SITE_URL).href : undefined;
     const isoDate = blog?.date ? new Date(blog.date).toISOString() : undefined;
 
     const meta: Array<Record<string, string>> = [
