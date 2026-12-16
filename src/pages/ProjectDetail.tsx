@@ -116,7 +116,7 @@ const ProjectDetail = () => {
       </Helmet>
 
       {/* Full-bleed hero image */}
-      <section className="relative w-full h-screen bg-black">
+      <section className="relative w-full h-screen max-h-[900px] bg-black">
         {imagesLoading ? (
           <div className="w-full h-full flex items-center justify-center">
             <Loader2 className="w-8 h-8 animate-spin text-white/50" />

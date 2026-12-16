@@ -7,21 +7,29 @@ import { useSiteContent } from "@/hooks/useSiteContent";
 gsap.registerPlugin(ScrollTrigger);
 
 const Counter = ({ end, suffix = "", duration = 2 }: { end: number; suffix?: string; duration?: number }) => {
-  const [count, setCount] = useState(0);
+  // Start at the real number so the server HTML holds it; the count-up only drops to 0 once on screen.
+  const [count, setCount] = useState(end);
   const counterRef = useRef<HTMLSpanElement>(null);
 
   useEffect(() => {
+    setCount(end);
+    // "crawler" is set in __root.tsx: their renderer may snapshot mid-animation.
+    if (document.documentElement.classList.contains("crawler") || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    let tween: gsap.core.Tween | undefined;
     const ctx = gsap.context(() => {
       ScrollTrigger.create({
         trigger: counterRef.current,
         start: "top 85%",
         once: true,
         onEnter: () => {
-          gsap.to({ val: 0 }, { val: end, duration, ease: "power2.out", onUpdate: function() { setCount(Math.round(this.targets()[0].val)); } });
+          tween = gsap.to({ val: 0 }, { val: end, duration, ease: "power2.out", onUpdate: function() { setCount(Math.round(this.targets()[0].val)); } });
         }
       });
     }, counterRef);
-    return () => ctx.revert();
+    return () => {
+      tween?.kill();
+      ctx.revert();
+    };
   }, [end, duration]);
 
   return <span ref={counterRef}>{count}{suffix}</span>;

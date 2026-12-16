@@ -15,7 +15,6 @@ import { Route as AboutRouteImport } from './routes/about'
 import { Route as BlogsRouteImport } from './routes/blogs'
 import { Route as ClienteleRouteImport } from './routes/clientele'
 import { Route as ContactRouteImport } from './routes/contact'
-import { Route as ContactusRouteImport } from './routes/contactus'
 import { Route as EnquiryRouteImport } from './routes/enquiry'
 import { Route as ProjectsRouteImport } from './routes/projects'
 import { Route as ServicesRouteImport } from './routes/services'
@@ -77,11 +76,6 @@ const ClienteleRoute = ClienteleRouteImport.update({
 const ContactRoute = ContactRouteImport.update({
   id: '/contact',
   path: '/contact',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ContactusRoute = ContactusRouteImport.update({
-  id: '/contactus',
-  path: '/contactus',
   getParentRoute: () => rootRouteImport,
 } as any)
 const EnquiryRoute = EnquiryRouteImport.update({
@@ -254,7 +248,6 @@ export interface FileRoutesByFullPath {
   '/blogs': typeof BlogsRouteWithChildren
   '/clientele': typeof ClienteleRoute
   '/contact': typeof ContactRoute
-  '/contactus': typeof ContactusRoute
   '/enquiry': typeof EnquiryRoute
   '/projects': typeof ProjectsRouteWithChildren
   '/services': typeof ServicesRouteWithChildren
@@ -294,7 +287,6 @@ export interface FileRoutesByTo {
   '/about': typeof AboutRoute
   '/clientele': typeof ClienteleRoute
   '/contact': typeof ContactRoute
-  '/contactus': typeof ContactusRoute
   '/enquiry': typeof EnquiryRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/unsubscribe': typeof UnsubscribeRoute
@@ -333,7 +325,6 @@ export interface FileRoutesById {
   '/blogs': typeof BlogsRouteWithChildren
   '/clientele': typeof ClienteleRoute
   '/contact': typeof ContactRoute
-  '/contactus': typeof ContactusRoute
   '/enquiry': typeof EnquiryRoute
   '/projects': typeof ProjectsRouteWithChildren
   '/services': typeof ServicesRouteWithChildren
@@ -376,7 +367,6 @@ export interface FileRouteTypes {
     | '/blogs'
     | '/clientele'
     | '/contact'
-    | '/contactus'
     | '/enquiry'
     | '/projects'
     | '/services'
@@ -416,7 +406,6 @@ export interface FileRouteTypes {
     | '/about'
     | '/clientele'
     | '/contact'
-    | '/contactus'
     | '/enquiry'
     | '/sitemap.xml'
     | '/unsubscribe'
@@ -454,7 +443,6 @@ export interface FileRouteTypes {
     | '/blogs'
     | '/clientele'
     | '/contact'
-    | '/contactus'
     | '/enquiry'
     | '/projects'
     | '/services'
@@ -496,7 +484,6 @@ export interface RootRouteChildren {
   BlogsRoute: typeof BlogsRouteWithChildren
   ClienteleRoute: typeof ClienteleRoute
   ContactRoute: typeof ContactRoute
-  ContactusRoute: typeof ContactusRoute
   EnquiryRoute: typeof EnquiryRoute
   ProjectsRoute: typeof ProjectsRouteWithChildren
   ServicesRoute: typeof ServicesRouteWithChildren
@@ -563,13 +550,6 @@ declare module '@tanstack/react-router' {
       path: '/contact'
       fullPath: '/contact'
       preLoaderRoute: typeof ContactRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/contactus': {
-      id: '/contactus'
-      path: '/contactus'
-      fullPath: '/contactus'
-      preLoaderRoute: typeof ContactusRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/enquiry': {
@@ -875,7 +855,6 @@ const rootRouteChildren: RootRouteChildren = {
   BlogsRoute: BlogsRouteWithChildren,
   ClienteleRoute: ClienteleRoute,
   ContactRoute: ContactRoute,
-  ContactusRoute: ContactusRoute,
   EnquiryRoute: EnquiryRoute,
   ProjectsRoute: ProjectsRouteWithChildren,
   ServicesRoute: ServicesRouteWithChildren,

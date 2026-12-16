@@ -47,7 +47,7 @@ export const PageHero = ({ title, subtitle, backgroundImage, compact, children }
   }, []);
 
   return (
-    <section ref={heroRef} className={`relative overflow-hidden flex items-end ${compact ? "h-[40vh] min-h-[280px] md:min-h-[320px]" : "h-[50vh] min-h-[350px] md:min-h-[400px]"}`}>
+    <section ref={heroRef} className={`relative overflow-hidden flex items-end ${compact ? "h-[40vh] max-h-[600px] min-h-[280px] md:min-h-[320px]" : "h-[50vh] max-h-[600px] min-h-[350px] md:min-h-[400px]"}`}>
       {backgroundImage && (
         <div ref={imageRef} className="absolute inset-0 scale-105 will-change-transform">
           <img
